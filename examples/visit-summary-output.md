@@ -36,7 +36,6 @@ Dr. Patel asked about the dizzy spells and when they happen. Mr. Alvarez describ
 - The bright hallway light: the caregiver meant to ask but did not.
 - What the actual blood test numbers or report say.
 - Whether there is a preferred format for the two-week log.
-- Whether the bottle from the bathroom is the Vitamin D bottle or a different one.
 
 ## Confirm with the office
 

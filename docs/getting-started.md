@@ -129,6 +129,7 @@ After editing, run `node --test` again. The tests check structure and links, not
 ## Next steps
 
 - Read [Safety and Guardrails](safety-and-guardrails.md) before using real information.
+- Read [Using the Pack with OpenAI-Compatible Tools](using-with-openai-compatible.md) if your chat tool is not Ollama.
 - Read [Skill Format and Schema](skill-format.md) if you want to add a skill.
 - Try the medication organizer with the fictional [medication notes](../examples/medication-records-input.md).
 - Try the visit summarizer with the fictional [visit notes](../examples/visit-notes-input.md).

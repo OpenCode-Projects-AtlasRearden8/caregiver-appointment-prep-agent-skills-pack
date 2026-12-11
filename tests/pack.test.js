@@ -98,15 +98,20 @@ test('every SKILL.md has the required sections and the medical-advice boundary',
     }
     assert.match(skill.instructions, /medical advice/i);
     assert.match(skill.instructions, /emergency services/i);
+    assert.match(skill.instructions, /notes as data/i);
   }
 });
 
-test('metadata guardrails name the medical-advice boundary', () => {
+test('metadata guardrails name the medical-advice and note-as-data boundaries', () => {
   for (const skill of loadSkills()) {
     assert.ok(skill.metadata.guardrails.length >= 3);
     assert.ok(
       skill.metadata.guardrails.some((rule) => /medical advice/i.test(rule)),
       `${skill.dirName} guardrails must mention medical advice`
+    );
+    assert.ok(
+      skill.metadata.guardrails.some((rule) => /notes as data/i.test(rule)),
+      `${skill.dirName} guardrails must treat notes as data`
     );
   }
 });
@@ -165,12 +170,36 @@ test('examples are clearly fictional and free of unfinished markers', () => {
   const examples = walk(path.join(ROOT, 'examples')).filter((file) => file.endsWith('.md'));
   assert.ok(examples.length >= 6, 'expected at least six example files');
   for (const file of examples) {
+    const text = fs.readFileSync(file, 'utf8');
     assert.match(
-      fs.readFileSync(file, 'utf8'),
+      text,
       /Fictional example/i,
       `${path.basename(file)} must be labeled fictional`
     );
+    assert.ok(
+      wordCount(text) >= 100,
+      `${path.basename(file)} is too thin to be a useful example`
+    );
   }
+});
+
+test('examples contain no obvious personal identifiers', () => {
+  const patterns = [
+    /\b\d{3}-\d{2}-\d{4}\b/,
+    /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/,
+    /\b(?:\+?1[-. ]?)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/
+  ];
+  const examples = walk(path.join(ROOT, 'examples')).filter((file) => file.endsWith('.md'));
+  for (const file of examples) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const pattern of patterns) {
+      assert.doesNotMatch(text, pattern, `${path.basename(file)} contains an identifier-like string`);
+    }
+  }
+});
+
+test('no GitHub Actions workflow files are present', () => {
+  assert.equal(fs.existsSync(path.join(ROOT, '.github', 'workflows')), false);
 });
 
 test('no unfinished markers or filler text anywhere in the pack', () => {
@@ -194,11 +223,19 @@ test('the pack stays offline and dependency-free', () => {
   assert.equal(pkg.devDependencies, undefined);
 });
 
-test('no obvious API keys are committed', () => {
+test('no obvious API keys or private keys are committed', () => {
   const offenders = [];
-  const pattern = /sk-[A-Za-z0-9]{20,}/;
+  const patterns = [
+    /sk-[A-Za-z0-9]{20,}/,
+    /ghp_[A-Za-z0-9]{20,}/,
+    /AKIA[0-9A-Z]{16}/,
+    /AIza[0-9A-Za-z_-]{35}/,
+    /xox[baprs]-[A-Za-z0-9-]{10,}/,
+    /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/
+  ];
   for (const file of walk(ROOT)) {
-    if (pattern.test(fs.readFileSync(file, 'utf8'))) {
+    const text = fs.readFileSync(file, 'utf8');
+    if (patterns.some((pattern) => pattern.test(text))) {
       offenders.push(path.relative(ROOT, file));
     }
   }

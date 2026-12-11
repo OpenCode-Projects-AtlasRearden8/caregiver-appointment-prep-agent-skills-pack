@@ -22,8 +22,8 @@
 | May 2 | Lab order sheet | Dr. Patel | Blue folder | Order sheet with no matching result attached | yes |
 | March | Pharmacy printout | Main Street Pharmacy | Kitchen drawer | Printout listing lisinopril and metoprolol | maybe |
 | 2024 | Discharge paper | Urgent care | Shoe box | Paper from an urgent care visit | maybe |
-| not shown | Insurance card | insurer | Wallet | Card used at check-in | yes |
-| not found | Blood test result | unknown | unknown | Referenced at the last visit but not located | no, confirm first |
+| not shown | Insurance card | insurer | Wallet | Insurance card | yes |
+| not found | Blood test result | unknown | unknown | Not located in the folder; caregiver could not find it | no, confirm first |
 
 ## Confirm with a pharmacist or clinician
 
@@ -40,8 +40,6 @@
 - This medication table and records index
 - May 2 visit summary and lab order sheet
 - Insurance card
-- Pharmacy phone number
-- Parking ticket
 
 ## Storage reminder
 
