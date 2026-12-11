@@ -1,0 +1,64 @@
+{
+  "name": "medication-records",
+  "title": "Medication and Records Organizer",
+  "description": "Organize medication labels and paperwork into clean tables and a records index, flagging uncertainties to confirm with a pharmacist or clinician without giving advice.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "entrypoint": "SKILL.md",
+  "compatibility": [
+    "Any OpenAI-compatible chat tool",
+    "Local Ollama models"
+  ],
+  "tags": [
+    "caregiver",
+    "medications",
+    "records",
+    "organizing"
+  ],
+  "inputs": [
+    {
+      "name": "medication-details",
+      "description": "What each label says, plus bottle location, prescriber, pharmacy, and refill notes.",
+      "required": true
+    },
+    {
+      "name": "records-details",
+      "description": "Paperwork the caregiver has, including visit summaries, test papers, and receipts.",
+      "required": false
+    },
+    {
+      "name": "visit-context",
+      "description": "The upcoming visit and which items the caregiver plans to bring.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "medication-table",
+      "description": "A table of medications exactly as reported, with unclear fields marked for confirmation.",
+      "required": true
+    },
+    {
+      "name": "records-index",
+      "description": "A table of paperwork by date, type, provider, location, and whether to bring it.",
+      "required": true
+    },
+    {
+      "name": "confirmation-list",
+      "description": "Specific discrepancies and gaps to confirm with a pharmacist or clinician.",
+      "required": true
+    }
+  ],
+  "guardrails": [
+    "Does not provide medical advice or interpret what any medication is for.",
+    "Does not recommend changing, stopping, or combining medications.",
+    "Keeps label text verbatim and marks unreadable or uncertain details plainly.",
+    "Sends every discrepancy to a pharmacist or clinician instead of resolving it.",
+    "Encourages minimal identifying information and secure storage of the finished list."
+  ],
+  "examples": [
+    "examples/medication-records-input.md",
+    "examples/medication-records-output.md"
+  ]
+}

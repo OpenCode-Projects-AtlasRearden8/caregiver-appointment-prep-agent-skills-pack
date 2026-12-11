@@ -1,0 +1,64 @@
+{
+  "name": "visit-summary",
+  "title": "Visit Note Summarizer",
+  "description": "Turn rough after-visit notes into a plain-language summary that separates what was said, what was understood, and what still needs confirmation, without medical advice.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "entrypoint": "SKILL.md",
+  "compatibility": [
+    "Any OpenAI-compatible chat tool",
+    "Local Ollama models"
+  ],
+  "tags": [
+    "caregiver",
+    "visit-notes",
+    "summary",
+    "follow-up"
+  ],
+  "inputs": [
+    {
+      "name": "rough-visit-notes",
+      "description": "Notes typed during or after the visit, plus any recollection of what was discussed.",
+      "required": true
+    },
+    {
+      "name": "visit-context",
+      "description": "Clinician, date, reason for the visit, and who was present.",
+      "required": false
+    },
+    {
+      "name": "follow-up-items",
+      "description": "Dates, phone numbers, or tasks the caregiver already knows about.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "plain-language-summary",
+      "description": "A short summary grouped by reason for visit, what was discussed, changes mentioned, and next steps.",
+      "required": true
+    },
+    {
+      "name": "confirmation-list",
+      "description": "Items that were unclear, unheard, or need a call to the office to verify.",
+      "required": true
+    },
+    {
+      "name": "action-list",
+      "description": "Caregiver tasks with owner and due date only when the notes state them.",
+      "required": false
+    }
+  ],
+  "guardrails": [
+    "Does not provide medical advice or add recommendations, diagnoses, or interpretations of test results.",
+    "Separates clinician statements from caregiver understanding and open questions.",
+    "Does not tell anyone to change medications or treatment based on the notes.",
+    "Marks unclear or missing details instead of filling them in.",
+    "Reminds the caregiver to confirm the summary with the clinician's office."
+  ],
+  "examples": [
+    "examples/visit-notes-input.md",
+    "examples/visit-summary-output.md"
+  ]
+}

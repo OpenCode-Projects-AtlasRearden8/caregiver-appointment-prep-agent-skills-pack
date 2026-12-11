@@ -1,0 +1,59 @@
+{
+  "name": "question-sheet",
+  "title": "Appointment Question Sheet",
+  "description": "Turn scattered caregiver notes into a prioritized, printable one-page list of questions for a clinician visit, without offering medical advice.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "entrypoint": "SKILL.md",
+  "compatibility": [
+    "Any OpenAI-compatible chat tool",
+    "Local Ollama models"
+  ],
+  "tags": [
+    "caregiver",
+    "appointments",
+    "questions",
+    "organizing"
+  ],
+  "inputs": [
+    {
+      "name": "scattered-notes",
+      "description": "Freeform notes, texts, reminders, and worries collected before the visit.",
+      "required": true
+    },
+    {
+      "name": "appointment-details",
+      "description": "Date, visit length, clinician name or role, and who will attend.",
+      "required": false
+    },
+    {
+      "name": "priorities",
+      "description": "The one to three concerns that matter most to the caregiver.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "one-page-question-sheet",
+      "description": "Printable Markdown sheet with top questions, grouped questions, and items to bring.",
+      "required": true
+    },
+    {
+      "name": "open-questions",
+      "description": "A short list of notes that need clarification before the visit.",
+      "required": false
+    }
+  ],
+  "guardrails": [
+    "Does not diagnose, treat, or provide medical advice of any kind.",
+    "Does not tell anyone to start, stop, or change a medication or dose.",
+    "Redirects requests for medical decisions into questions for the clinician.",
+    "Directs emergencies to local emergency services instead of continuing the task.",
+    "Avoids inventing facts and marks uncertain details as uncertain."
+  ],
+  "examples": [
+    "examples/scattered-notes.md",
+    "examples/question-sheet-output.md"
+  ]
+}
