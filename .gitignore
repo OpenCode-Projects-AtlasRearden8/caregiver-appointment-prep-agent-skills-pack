@@ -1,3 +1,9 @@
-Modelfile.*
-node_modules/
+*.pyc
 .DS_Store
+.env
+.env.*
+.venv/
+Modelfile.*
+__pycache__/
+dist/*.tmp
+node_modules/
